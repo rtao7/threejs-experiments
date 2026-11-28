@@ -76,6 +76,9 @@ let isDragging = false;
 let targetZ = 0;
 let targetY = 0;
 let targetX = 0;
+let velocityZ = 0;
+let velocityX = 0;
+let velocityY = 0;
 
 window.addEventListener("pointerdown", () => {
   isDragging = true;
@@ -92,9 +95,9 @@ window.addEventListener("pointermove", (e) => {
   if (isDragging) {
     const normalizedX = e.clientX / sizes.width - 0.5;
     const normalizedY = e.clientY / sizes.height - 0.5;
-    targetZ = normalizedX * 0.8;
-    targetY = normalizedX * 6.28;
-    targetX = normalizedY * 0.6;
+    targetZ = normalizedX * 3.14;
+    targetY = normalizedX * 3.28;
+    targetX = normalizedY * 1.14;
   }
 });
 
@@ -107,9 +110,20 @@ const tick = () => {
   // TODO 3: Add a gentle pendulum sway to pivot.rotation.z using Math.sin(elapsedTime * 1.5) * 0.06
   // TODO 4: Ease pivot.rotation.z and pivot.rotation.y toward your drag targets
   const idleSway = Math.sin(elapsedTime * 1.5) * 0.08;
-  pivot.rotation.z += (targetZ + idleSway - pivot.rotation.z) * 0.08;
+  pivot.rotation.z += (targetZ + idleSway - pivot.rotation.z) * 0.18;
   pivot.rotation.y += (targetY - pivot.rotation.y) * 0.08;
-  pivot.rotation.x += (targetX - pivot.rotation.x) * 0.00001;
+
+  velocityZ += (targetZ - pivot.rotation.z) * 0.1;
+  velocityZ *= 0.75;
+  pivot.rotation.z += velocityZ;
+
+  velocityX += (targetX - pivot.rotation.x) * 0.1;
+  velocityX *= 0.75;
+  pivot.rotation.x += velocityX;
+
+  velocityY += (targetY - pivot.rotation.y) * 0.1;
+  velocityY *= 0.9;
+  pivot.rotation.y = velocityY;
 
   renderer.render(scene, camera);
   window.requestAnimationFrame(tick);
