@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>spring motion Nº01</title>
+  </head>
+  <body>
+    <main class="page">
+      <article class="poster">
+        <div class="art">
+          <canvas class="webgl" aria-label="Hanging badge. Drag to swing, twist, and tilt it."></canvas>
+        </div>
+
+        <div class="copy">
+          <header class="mast">
+            <h1>spring<br />motion</h1>
+            <p class="numero">Nº01</p>
+          </header>
+
+          <p class="credit">Rui Tao /<br />Design Engineering Experiments</p>
+
+          <div class="columns">
+            <section>
+              <h2>01&nbsp;&nbsp;Spring vs. lerp</h2>
+              <p>
+                A spring bounces because it has momentum, so it feels like there's weight and stiffness. Lerp is smooth but has no momentum, since each frame only looks at the current gap.
+              </p>
+            </section>
+
+            <section>
+              <h2>02&nbsp;&nbsp;Overshoot</h2>
+              <p>
+                Velocity is kept frame to frame. At the target the built-up speed is still there, so it goes past.
+              </p>
+            </section>
+
+            <section>
+              <h2>03&nbsp;&nbsp;Stiffness</h2>
+              <p>
+                How hard each push is. Higher builds velocity faster, more overshoot.
+              </p>
+            </section>
+
+            <section>
+              <h2>04&nbsp;&nbsp;Friction</h2>
+              <p>
+                How fast the speed dies off. A bigger value bounces longer.
+              </p>
+
+              <div class="sliders">
+                <label class="slider">
+                  <span class="slider-row">
+                    <span>Stiffness</span>
+                    <span class="slider-value" data-readout="stiffness">0.100</span>
+                  </span>
+                  <input
+                    type="range"
+                    name="stiffness"
+                    min="0.020"
+                    max="0.160"
+                    step="0.005"
+                    value="0.100"
+                  />
+                </label>
+
+                <label class="slider">
+                  <span class="slider-row">
+                    <span>Friction</span>
+                    <span class="slider-value" data-readout="friction">0.940</span>
+                  </span>
+                  <input
+                    type="range"
+                    name="friction"
+                    min="0.750"
+                    max="0.970"
+                    step="0.005"
+                    value="0.940"
+                  />
+                </label>
+              </div>
+            </section>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <script type="module" src="/src/poster.js"></script>
+  </body>
+</html>
