@@ -181,9 +181,13 @@ const updateTargets = (elapsed) => {
   if (drag.active) {
     const dx = THREE.MathUtils.clamp(drag.x, -1, 1);
     const dy = THREE.MathUtils.clamp(drag.y, -1, 1);
-    spring.x.target = dy * DRAG_TILT;
+    // Screen Y grows downward, so a downward drag is +dy. The minus turns
+    // that into a negative rotation.x, which brings the bottom of the card
+    // toward the viewer. Positive rotation.z is counterclockwise, and that
+    // already swings the bottom to the right, so mouse-right (+dx) is not flipped.
+    spring.x.target = -dy * DRAG_TILT;
     spring.y.target = dx * DRAG_TWIST;
-    spring.z.target = -dx * DRAG_SWING + sway;
+    spring.z.target = dx * DRAG_SWING + sway;
     return;
   }
 
