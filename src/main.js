@@ -32,7 +32,14 @@ const clip = new THREE.Mesh(
 );
 clip.position.y = -2;
 
-const card = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2, 0.04));
+const textureLoader = new THREE.TextureLoader();
+const faceTexture = textureLoader.load("/badge-face.png");
+faceTexture.colorSpace = THREE.SRGBColorSpace;
+
+const card = new THREE.Mesh(
+  new THREE.BoxGeometry(1.4, 2, 0.04),
+  new THREE.MeshBasicMaterial({ map: faceTexture }),
+);
 card.position.y = -3;
 
 pivot.add(strap, clip, card);
@@ -111,10 +118,10 @@ const tick = () => {
   // TODO 4: Ease pivot.rotation.z and pivot.rotation.y toward your drag targets
   const idleSway = Math.sin(elapsedTime * 1.5) * 0.08;
   pivot.rotation.z += (targetZ + idleSway - pivot.rotation.z) * 0.18;
-  pivot.rotation.y += (targetY - pivot.rotation.y) * 0.08;
+  pivot.rotation.y += (targetY - pivot.rotation.y) * 0.908;
 
   velocityZ += (targetZ - pivot.rotation.z) * 0.1;
-  velocityZ *= 0.75;
+  velocityZ *= 0.05;
   pivot.rotation.z += velocityZ;
 
   velocityX += (targetX - pivot.rotation.x) * 0.1;
