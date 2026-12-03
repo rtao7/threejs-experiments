@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import "./style.css";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
 // Canvas
 const canvas = document.querySelector("canvas.webgl");
@@ -37,7 +38,7 @@ const faceTexture = textureLoader.load("/badge-face.png");
 faceTexture.colorSpace = THREE.SRGBColorSpace;
 
 const card = new THREE.Mesh(
-  new THREE.BoxGeometry(1.4, 2, 0.04),
+  new RoundedBoxGeometry(1.4, 2, 0.04, 4, 0.1),
   new THREE.MeshBasicMaterial({ map: faceTexture }),
 );
 card.position.y = -3;
