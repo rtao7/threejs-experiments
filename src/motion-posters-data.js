@@ -65,34 +65,7 @@ export const motionPosters = [
   },
 ];
 
-export function posterMarkup(poster, { thumbnail = false } = {}) {
-  const label = poster.shortName || poster.name;
-
-  if (thumbnail) {
-    return `
-      <span class="thumb-number">Nº${poster.number}</span>
-      <span class="thumb-name">${label}</span>
-    `;
-  }
-
-  return `
-    <article class="poster-frame" style="--accent: ${poster.color}">
-      <header class="poster-heading">
-        <p class="poster-number">Nº${poster.number}</p>
-        <h2>${poster.name}</h2>
-      </header>
-      <div class="poster-stage" aria-label="Reserved area for a future 3D study">
-        <span>3D study<br />coming later</span>
-      </div>
-      <footer class="poster-footer">
-        <p>${poster.subtitle}</p>
-        <span>Motion Study / ${poster.number}</span>
-      </footer>
-    </article>
-  `;
-}
-
-// A more complete template based on poster.html. It keeps the original
+// The one poster template, based on poster.html. It keeps the original
 // square art panel, masthead, four-column notes, construction grid, and
 // controls, but leaves the future WebGL area intentionally empty.
 export function detailedPosterMarkup(poster, { thumbnail = false } = {}) {

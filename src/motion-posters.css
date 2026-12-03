@@ -57,116 +57,6 @@ button {
   background: var(--black);
 }
 
-/* The shared empty poster is always 2:3, matching the 720 × 1080 original. */
-.poster-frame {
-  position: relative;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  width: min(52.5vh, 78vw);
-  aspect-ratio: 2 / 3;
-  overflow: hidden;
-  border: 1px solid var(--black);
-  background: var(--paper);
-  box-shadow: 0 18px 55px rgba(20, 20, 20, 0.14);
-}
-
-.poster-frame::before {
-  position: absolute;
-  inset: 0;
-  content: "";
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, var(--line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size: 5% 3.333%;
-}
-
-.poster-heading,
-.poster-footer {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 5.2%;
-}
-
-.poster-heading {
-  align-items: flex-start;
-  background: var(--accent);
-  color: var(--paper);
-}
-
-.poster-heading h2 {
-  max-width: 70%;
-  margin: 0;
-  font-size: clamp(24px, 5.3vh, 56px);
-  line-height: 0.86;
-  letter-spacing: -0.055em;
-  text-align: right;
-}
-
-.poster-number {
-  margin: 0;
-  font-size: clamp(17px, 3.1vh, 34px);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-}
-
-.poster-stage {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  margin: 5.2%;
-  border: 1px solid var(--black);
-  place-items: center;
-}
-
-.poster-stage::before,
-.poster-stage::after {
-  position: absolute;
-  width: 28%;
-  height: 1px;
-  background: var(--black);
-  content: "";
-  opacity: 0.28;
-}
-
-.poster-stage::before {
-  transform: rotate(45deg);
-}
-
-.poster-stage::after {
-  transform: rotate(-45deg);
-}
-
-.poster-stage span {
-  padding: 7px;
-  background: var(--paper);
-  font-size: clamp(8px, 1.15vh, 12px);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.25;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.poster-footer {
-  align-items: flex-end;
-  font-size: clamp(9px, 1.3vh, 13px);
-  line-height: 1.2;
-}
-
-.poster-footer p {
-  max-width: 55%;
-  margin: 0;
-  font-weight: 700;
-}
-
-.poster-footer span {
-  text-align: right;
-}
-
 /* Shared thumbnail navigation. */
 .poster-thumbs {
   position: fixed;
@@ -202,19 +92,8 @@ button {
 }
 
 .poster-thumbs button.is-active {
-  background: var(--black);
-  color: var(--paper);
-}
-
-.thumb-number {
-  font-size: 8px;
-  font-weight: 700;
-}
-
-.thumb-name {
-  font-size: 7px;
-  font-weight: 700;
-  line-height: 0.95;
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
 }
 
 /* Horizontal prototype */
@@ -261,6 +140,36 @@ button {
   bottom: 20px;
 }
 
+/* Leave a clear margin for the thumbnail row, which floats at the lower right. */
+.horizontal-page .study-poster {
+  width: min(calc((100dvh - 72px) * 2 / 3), calc(100vw - 740px), 68vw);
+}
+
+.horizontal-page .poster-thumbs button {
+  width: 48px;
+  padding: 0;
+  background: transparent;
+}
+
+.horizontal-page .poster-thumbs button:hover {
+  transform: translateY(-3px);
+}
+
+.horizontal-page .poster-thumbs button.is-active {
+  outline-color: var(--paper);
+  transform: translateY(-3px);
+}
+
+@media (max-width: 1180px) {
+  .horizontal-page .poster-thumbs button {
+    width: 38px;
+  }
+
+  .horizontal-page .study-poster {
+    width: min(calc((100dvh - 72px) * 2 / 3), calc(100vw - 640px), 74vw);
+  }
+}
+
 /* Vertical prototype */
 .vertical-page {
   background: var(--blue);
@@ -279,6 +188,7 @@ button {
   background: var(--paper);
   box-shadow: 0 18px 55px rgba(20, 20, 20, 0.16);
   color: #1c1915;
+  container-type: inline-size;
   flex-direction: column;
 }
 
@@ -329,7 +239,7 @@ button {
   padding: 7px;
   background: var(--accent);
   color: var(--paper);
-  font-size: clamp(6px, 0.82vh, 9px);
+  font-size: clamp(4px, 1.5cqw, 9px);
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.2;
@@ -357,7 +267,7 @@ button {
 .study-mast h2 {
   max-width: 72%;
   margin: 0;
-  font-size: clamp(26px, 6vh, 54px);
+  font-size: clamp(12px, 10cqw, 54px);
   font-weight: 700;
   line-height: 0.84;
   letter-spacing: -0.05em;
@@ -366,7 +276,7 @@ button {
 
 .study-numero {
   margin: 0;
-  font-size: clamp(22px, 5vh, 43px);
+  font-size: clamp(11px, 8cqw, 43px);
   font-weight: 700;
   line-height: 0.9;
   letter-spacing: -0.045em;
@@ -374,14 +284,14 @@ button {
 
 .study-credit {
   margin: 1.2% 0 0;
-  font-size: clamp(5.5px, 0.96vh, 9px);
+  font-size: clamp(3.5px, 1.6cqw, 9px);
   line-height: 1.2;
 }
 
 .study-columns {
   display: grid;
   margin-top: auto;
-  font-size: clamp(5.5px, 0.96vh, 9px);
+  font-size: clamp(3.5px, 1.6cqw, 9px);
   line-height: 1.28;
   letter-spacing: -0.006em;
   column-gap: 2.8%;
@@ -480,7 +390,7 @@ button {
 .study-palette span {
   overflow: hidden;
   margin-left: auto;
-  font-size: 5px;
+  font-size: 0.95cqw;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-overflow: ellipsis;
@@ -584,6 +494,12 @@ button {
   background: var(--paper);
 }
 
+/* The poster fills the left column, so the layout link sits over the text side. */
+.story-page .series-link {
+  right: 28px;
+  left: auto;
+}
+
 .story-grid {
   display: grid;
   grid-template-columns: minmax(320px, 1fr) minmax(420px, 1fr);
@@ -605,14 +521,14 @@ button {
   transition: background 400ms ease;
 }
 
-.story-poster-sticky .poster-frame {
-  width: min(49vh, 78%);
+.story-poster-sticky .study-poster {
+  width: min(86%, calc((100dvh - 80px) * 2 / 3));
   transition:
     opacity 170ms ease,
     transform 320ms cubic-bezier(0.2, 0.75, 0.3, 1);
 }
 
-.story-poster-sticky.is-swapping .poster-frame {
+.story-poster-sticky.is-swapping .study-poster {
   opacity: 0;
   transform: translateY(14px) scale(0.985);
 }
@@ -764,16 +680,16 @@ button {
     left: 12px;
   }
 
-  .poster-frame {
-    width: min(64vh, 82vw);
-  }
-
   .poster-thumbs button {
     width: 34px;
   }
 
-  .thumb-name {
-    display: none;
+  .horizontal-slide {
+    padding: 52px 16px 78px;
+  }
+
+  .horizontal-page .study-poster {
+    width: min(84vw, calc((100dvh - 146px) * 2 / 3));
   }
 
   .horizontal-page .poster-thumbs {
@@ -834,31 +750,18 @@ button {
     pointer-events: none;
   }
 
+  .story-page .series-link {
+    top: 10px;
+    right: 12px;
+  }
+
   .story-poster-sticky {
     height: 46vh;
-    padding: 12px;
+    padding: 50px 12px 12px;
   }
 
-  .story-poster-sticky .poster-frame {
-    width: min(28vh, 42vw);
-  }
-
-  .story-poster-sticky .poster-heading {
-    gap: 5px;
-  }
-
-  .story-poster-sticky .poster-heading h2 {
-    max-width: 64%;
-    font-size: clamp(11px, 3vw, 14px);
-  }
-
-  .story-poster-sticky .poster-number {
-    font-size: clamp(11px, 2.8vh, 16px);
-  }
-
-  .story-poster-sticky .poster-footer {
-    gap: 5px;
-    font-size: clamp(5.5px, 1.2vh, 8px);
+  .story-poster-sticky .study-poster {
+    width: min(50vw, calc((46vh - 66px) * 2 / 3));
   }
 
   .story-copy {
@@ -904,7 +807,7 @@ button {
   }
 
   .story-poster-sticky,
-  .story-poster-sticky .poster-frame,
+  .story-poster-sticky .study-poster,
   .poster-thumbs button {
     transition: none;
   }

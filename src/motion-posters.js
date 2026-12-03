@@ -1,13 +1,9 @@
 import "./motion-posters.css";
-import {
-  detailedPosterMarkup,
-  motionPosters,
-  posterMarkup,
-} from "./motion-posters-data.js";
+import { detailedPosterMarkup, motionPosters } from "./motion-posters-data.js";
 
 const page = document.body.dataset.layout;
 
-function makeThumbnailNav(onSelect, { detailed = false } = {}) {
+function makeThumbnailNav(onSelect) {
   const list = document.createElement("ol");
   list.className = "poster-thumbs";
   list.setAttribute("aria-label", "Choose a motion poster");
@@ -18,9 +14,7 @@ function makeThumbnailNav(onSelect, { detailed = false } = {}) {
     button.type = "button";
     button.dataset.index = index;
     button.setAttribute("aria-label", `Show Nº${poster.number}: ${poster.shortName || poster.name}`);
-    button.innerHTML = detailed
-      ? detailedPosterMarkup(poster, { thumbnail: true })
-      : posterMarkup(poster, { thumbnail: true });
+    button.innerHTML = detailedPosterMarkup(poster, { thumbnail: true });
     button.addEventListener("click", () => onSelect(index));
     item.append(button);
     list.append(item);
@@ -61,12 +55,18 @@ function buildHorizontal() {
     slide.className = "horizontal-slide";
     slide.dataset.index = index;
     slide.setAttribute("aria-label", `Poster ${index + 1} of ${motionPosters.length}`);
-    slide.innerHTML = posterMarkup(poster);
+    slide.innerHTML = detailedPosterMarkup(poster);
     track.append(slide);
   });
 
   const slides = [...track.children];
-  const goTo = (index) => slides[index]?.scrollIntoView({ behavior: "smooth", inline: "start" });
+  const goTo = (index) => {
+    const current = Math.round(track.scrollLeft / track.clientWidth);
+    // Adjacent posters glide. A longer jump moves directly so the frames
+    // between the two posters do not flash past.
+    const behavior = Math.abs(index - current) === 1 ? "smooth" : "auto";
+    slides[index]?.scrollIntoView({ behavior, inline: "start", block: "nearest" });
+  };
   const buttons = makeThumbnailNav(goTo);
   setActive(buttons, 0);
   observeSlides(slides, (index) => setActive(buttons, index), { root: track });
@@ -114,10 +114,7 @@ function buildVertical() {
     const behavior = Math.abs(index - current) === 1 ? "smooth" : "auto";
     slides[index]?.scrollIntoView({ behavior, block: "start" });
   };
-  const buttons = makeThumbnailNav(
-    goTo,
-    { detailed: true },
-  );
+  const buttons = makeThumbnailNav(goTo);
   setActive(buttons, 0);
   observeSlides(slides, (index) => setActive(buttons, index), { root: track });
 }
@@ -142,19 +139,29 @@ function buildStory() {
   const showPoster = (index, immediate = false) => {
     if (index === activeIndex) return;
     activeIndex = index;
-    const render = () => {
-      sticky.innerHTML = posterMarkup(motionPosters[index]);
-      sticky.style.background = motionPosters[index].color;
-      sticky.classList.remove("is-swapping");
+    const poster = motionPosters[index];
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const mount = () => {
+      sticky.innerHTML = detailedPosterMarkup(poster);
+      sticky.style.background = poster.color;
     };
 
-    if (immediate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      render();
+    if (immediate || reduced) {
+      sticky.classList.remove("is-swapping");
+      mount();
       return;
     }
 
+    // Fade the current sheet out, swap it, then let the new sheet ease back in.
+    // Two frames give the hidden state time to paint before the transition starts.
     sticky.classList.add("is-swapping");
-    window.setTimeout(render, 170);
+    window.setTimeout(() => {
+      mount();
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => sticky.classList.remove("is-swapping"));
+      });
+    }, 170);
   };
 
   showPoster(0, true);
