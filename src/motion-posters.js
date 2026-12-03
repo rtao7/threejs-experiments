@@ -1,9 +1,13 @@
 import "./motion-posters.css";
-import { motionPosters, posterMarkup } from "./motion-posters-data.js";
+import {
+  detailedPosterMarkup,
+  motionPosters,
+  posterMarkup,
+} from "./motion-posters-data.js";
 
 const page = document.body.dataset.layout;
 
-function makeThumbnailNav(onSelect) {
+function makeThumbnailNav(onSelect, { detailed = false } = {}) {
   const list = document.createElement("ol");
   list.className = "poster-thumbs";
   list.setAttribute("aria-label", "Choose a motion poster");
@@ -14,7 +18,9 @@ function makeThumbnailNav(onSelect) {
     button.type = "button";
     button.dataset.index = index;
     button.setAttribute("aria-label", `Show Nº${poster.number}: ${poster.shortName || poster.name}`);
-    button.innerHTML = posterMarkup(poster, { thumbnail: true });
+    button.innerHTML = detailed
+      ? detailedPosterMarkup(poster, { thumbnail: true })
+      : posterMarkup(poster, { thumbnail: true });
     button.addEventListener("click", () => onSelect(index));
     item.append(button);
     list.append(item);
@@ -96,13 +102,21 @@ function buildVertical() {
     slide.className = "vertical-slide";
     slide.dataset.index = index;
     slide.setAttribute("aria-label", `Poster ${index + 1} of ${motionPosters.length}`);
-    slide.innerHTML = posterMarkup(poster);
+    slide.innerHTML = detailedPosterMarkup(poster);
     track.append(slide);
   });
 
   const slides = [...track.children];
-  const buttons = makeThumbnailNav((index) =>
-    slides[index]?.scrollIntoView({ behavior: "smooth", block: "start" }),
+  const goTo = (index) => {
+    const current = Math.round(track.scrollTop / track.clientHeight);
+    // Let adjacent posters glide into place. For a long jump, moving directly
+    // avoids flashing several half-seen posters past the reader.
+    const behavior = Math.abs(index - current) === 1 ? "smooth" : "auto";
+    slides[index]?.scrollIntoView({ behavior, block: "start" });
+  };
+  const buttons = makeThumbnailNav(
+    goTo,
+    { detailed: true },
   );
   setActive(buttons, 0);
   observeSlides(slides, (index) => setActive(buttons, index), { root: track });
